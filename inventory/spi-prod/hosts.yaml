@@ -1,0 +1,31 @@
+all:
+  hosts:
+    kphqposapiprd1:
+      ansible_host: 10.3.154.101
+      ip: 10.3.154.101
+      access_ip: 10.3.154.101
+    kphqposapiprd2:
+      ansible_host: 10.3.154.102
+      ip: 10.3.154.102
+      access_ip: 10.3.154.102
+    kphqposapiprd3:
+      ansible_host: 10.3.154.103
+      ip: 10.3.154.103
+      access_ip: 10.3.154.103
+  children:
+    kube_control_plane:
+      hosts:
+        kphqposapiprd1:
+    kube_node:
+      hosts:
+        kphqposapiprd2:
+        kphqposapiprd3:
+    etcd:
+      hosts:
+        kphqposapiprd1:
+    k8s_cluster:
+      children:
+        kube_control_plane:
+        kube_node:
+    calico_rr:
+      hosts: {}
