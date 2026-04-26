@@ -30,6 +30,7 @@ inventory/*
 !inventory/sample
 !inventory/spi-prod
 !inventory/kubespray-demo
+!inventory/kpc-ecom-dev
 inventory/*/artifacts/
 
 # Byte-compiled / optimized / DLL files
