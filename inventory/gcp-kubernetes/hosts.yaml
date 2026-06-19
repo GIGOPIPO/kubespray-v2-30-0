@@ -1,0 +1,48 @@
+all:
+  hosts:
+    k8s-master-1-kpc-ecom-dev:
+      ansible_host: 34.21.182.97
+      ansible_user: root
+      ip: 10.0.1.9
+
+    k8s-master-2-kpc-ecom-dev:
+      ansible_host: 35.197.138.5
+      ansible_user: root
+      ip: 10.0.1.12
+
+    k8s-master-3-kpc-ecom-dev:
+      ansible_host: 136.110.8.139
+      ansible_user: root
+      ip: 10.0.1.11
+
+    k8s-node-1-kpc-ecom-dev:
+      ansible_host: 34.21.236.167
+      ansible_user: root
+      ip: 10.0.1.8
+
+    k8s-node-2-kpc-ecom-dev:
+      ansible_host: 34.126.184.81
+      ansible_user: root
+      ip: 10.0.1.10
+
+  children:
+    kube_control_plane:
+      hosts:
+        k8s-master-1-kpc-ecom-dev:
+        k8s-master-2-kpc-ecom-dev:
+        k8s-master-3-kpc-ecom-dev:
+    kube_node:
+      hosts:
+        k8s-node-1-kpc-ecom-dev:
+        k8s-node-2-kpc-ecom-dev:
+    etcd:
+      hosts:
+        k8s-master-1-kpc-ecom-dev:
+        k8s-master-2-kpc-ecom-dev:
+        k8s-master-3-kpc-ecom-dev:
+    k8s_cluster:
+      children:
+        kube_control_plane:
+        kube_node:
+    calico_rr:
+      hosts: {}

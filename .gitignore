@@ -28,6 +28,7 @@ plugins/mitogen
 inventory/*
 !inventory/local
 !inventory/sample
+!inventory/gcp-kubernetes
 !inventory/spi-prod
 !inventory/kubespray-demo
 !inventory/kpc-ecom-dev
